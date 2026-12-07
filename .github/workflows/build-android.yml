@@ -1,0 +1,27 @@
+name: Build WPR Android 32-bit
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            7.0.x
+            8.0.x
+      - name: Install Android Workload
+        run: dotnet workload install android
+      - name: Build APK 32-bit
+        run: dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net7.0-android -p:AndroidSupportedAbis=armeabi-v7a -o ./output
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WPR-GalaxyJ8-32bit
+          path: ./output/*.apk

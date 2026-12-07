@@ -15,7 +15,7 @@ namespace WPR.XnaCompability.Graphics
 
         public DisplayMode get_CurrentDisplayMode()
         {
-            return new DisplayMode(480, 800, CurrentDisplayMode.Format);
+            return new DisplayMode(720, 1200, CurrentDisplayMode.Format);
         }
     }
 }

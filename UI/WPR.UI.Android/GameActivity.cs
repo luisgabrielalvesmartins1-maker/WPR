@@ -6,8 +6,10 @@ using Org.Libsdl.App;
 using Newtonsoft.Json;
 
 using System;
+using System.IO;
 using System.Runtime.InteropServices;
 using Android.Content.PM;
+using Android.Runtime;
 
 namespace WPR.UI.Android
 {
@@ -20,8 +22,31 @@ namespace WPR.UI.Android
         private static Models.Application? TargetLaunchApplication;
         private static GameActivity CurrentActivity;
 
+        static GameActivity()
+        {
+            AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+                WriteCrashLog(args.ExceptionObject?.ToString() ?? "Unknown unhandled exception.");
+            AndroidEnvironment.UnhandledExceptionRaiser += (_, args) =>
+                WriteCrashLog(args.Exception.ToString());
+        }
+
         [DllImport("main")]
         private static extern void SetMain(System.Action main);
+
+        private static void WriteCrashLog(string error)
+        {
+            try
+            {
+                string path = Path.Combine(
+                    Android.App.Application.Context.FilesDir!.AbsolutePath,
+                    "crash_log.txt");
+                File.AppendAllText(path, $"[{DateTimeOffset.Now:O}] {error}{Environment.NewLine}");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Common.Log.Error(Common.LogCategory.Android, $"Unable to write crash log: {ex}");
+            }
+        }
 
         public override void LoadLibraries()
         {
@@ -79,6 +104,8 @@ namespace WPR.UI.Android
             }
             catch (Exception ex)
             {
+                WriteCrashLog(ex.ToString());
+
                 Intent errorIntent = new Intent();
                 errorIntent.PutExtra(ErrorDataName, ex.ToString());
 

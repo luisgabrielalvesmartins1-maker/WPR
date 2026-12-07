@@ -1,7 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Microsoft.Xna.Framework.GamerServices
 {
     public sealed class GamerPrivileges
@@ -12,50 +8,32 @@ namespace Microsoft.Xna.Framework.GamerServices
 
         public GamerPrivilegeSetting AllowCommunication
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
+            get => GamerPrivilegeSetting.Everyone;
         }
 
         public bool AllowOnlineSessions
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
+            get => true;
         }
 
         public GamerPrivilegeSetting AllowProfileViewing
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
+            get => GamerPrivilegeSetting.Everyone;
         }
 
         public bool AllowPurchaseContent
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
+            get => true;
         }
 
         public bool AllowTradeContent
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
+            get => true;
         }
 
         public GamerPrivilegeSetting AllowUserCreatedContent
         {
-            get
-            {
-                throw new NotImplementedException();
-            }
+            get => GamerPrivilegeSetting.Everyone;
         }
     }
 }

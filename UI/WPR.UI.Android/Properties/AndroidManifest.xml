@@ -3,5 +3,5 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.INTERNET"/>
 	
-	<application tools:replace="android:icon,android:label" android:label="WPR" android:icon="@drawable/Icon" />
+	<application tools:replace="android:icon,android:label,android:largeHeap" android:label="WPR" android:icon="@drawable/Icon" android:largeHeap="true" />
 </manifest>
