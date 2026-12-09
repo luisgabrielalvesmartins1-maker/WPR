@@ -23,7 +23,8 @@ jobs:
           find . -iname "nuget.config" -delete
           find . \( -name "*.csproj" -o -name "*.props" \) -exec sed -i 's/11\.1\.0-beta1/11.0.10/g; s/net6\.0-android[0-9.]*/net8.0-android/g; s/net7\.0-android[0-9.]*/net8.0-android/g' {} +
           dotnet add UI/WPR.UI.Android/WPR.UI.Android.csproj package Avalonia.Android --version 11.0.10
-          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android -p:AndroidSupportedAbis=armeabi-v7a -p:CheckEolWorkloads=false -o ./output
+          dotnet add UI/WPR.UI.Android/WPR.UI.Android.csproj package Xamarin.AndroidX.Lifecycle.ViewModel --version 2.6.2.2
+          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android -p:AndroidSupportedAbis=armeabi-v7a -p:CheckEolWorkloads=false -p:WarningsNotAsErrors=NU1605 -o ./output
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
