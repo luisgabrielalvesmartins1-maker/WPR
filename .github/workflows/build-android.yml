@@ -19,10 +19,11 @@ jobs:
       - name: Build APK 32-bit
         run: |
           find . -iname "nuget.config" -delete
-          sed -i 's/net6\.0-android[0-9.]*/net8.0-android/g; s/net7\.0-android[0-9.]*/net8.0-android/g; s/<\/PropertyGroup>/<SupportedOSPlatformVersion>34.0<\/SupportedOSPlatformVersion><\/PropertyGroup>/' UI/WPR.UI.Android/WPR.UI.Android.csproj
+          find . -name "*.csproj" -exec sed -i 's/11\.1\.0-beta1/11.0.10/g; s/net6\.0-android[0-9.]*/net8.0-android/g; s/net7\.0-android[0-9.]*/net8.0-android/g' {} +
           dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android -r android-arm -p:AndroidSupportedAbis=armeabi-v7a -o ./output
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: WPR-GalaxyJ8-32bit
           path: ./output/*.apk
+
