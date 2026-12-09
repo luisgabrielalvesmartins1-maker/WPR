@@ -14,6 +14,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Pin .NET 8 SDK
+        run: dotnet new globaljson --sdk-version $(dotnet --list-sdks | grep "^8\." | tail -n 1 | awk '{print $1}') --force
       - name: Install Android Workload
         run: dotnet workload install android
       - name: Build APK 32-bit
@@ -21,7 +23,7 @@ jobs:
           find . -iname "nuget.config" -delete
           find . \( -name "*.csproj" -o -name "*.props" \) -exec sed -i 's/11\.1\.0-beta1/11.0.10/g; s/net6\.0-android[0-9.]*/net8.0-android/g; s/net7\.0-android[0-9.]*/net8.0-android/g' {} +
           dotnet add UI/WPR.UI.Android/WPR.UI.Android.csproj package Avalonia.Android --version 11.0.10
-          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android -p:AndroidSupportedAbis=armeabi-v7a -o ./output
+          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android -p:AndroidSupportedAbis=armeabi-v7a -p:CheckEolWorkloads=false -o ./output
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
