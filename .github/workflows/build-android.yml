@@ -21,6 +21,7 @@ jobs:
       - name: Build APK 32-bit
         run: |
           find . -iname "nuget.config" -delete
+          printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0-android</TargetFramework><IsBindingProject>true</IsBindingProject><NoWarn>NU1605;CS8767</NoWarn></PropertyGroup><ItemGroup><TransformFile Include="Transforms\\*.xml" /><InputJar Include="Jars\\*.jar" /><LibraryProjectZip Include="Jars\\*.aar" /></ItemGroup></Project>' > JavaBindings/Org.Libsdl.App/Org.Libsdl.App.csproj
           find . \( -name "*.csproj" -o -name "*.props" \) -exec sed -i 's/11\.0\.999-cibuild0023504-beta/11.0.10/g; s/11\.1\.0-beta1/11.0.10/g; s/net5\.0;//g; s/net6\.0-android[0-9.]*/net8.0-android/g; s/net7\.0-android[0-9.]*/net8.0-android/g; s/net6\.0/net8.0/g; s/net7\.0/net8.0/g' {} +
           find . -name "*.csproj" -exec sed -i 's/<\/Project>/<PropertyGroup><NoWarn>NU1605;CS8767;XA0119;XA0121<\/NoWarn><WarningsNotAsErrors><\/WarningsNotAsErrors><EnableWindowsTargeting>true<\/EnableWindowsTargeting><\/PropertyGroup><\/Project>/' {} +
           dotnet add UI/WPR.UI/WPR.UI.csproj package Avalonia --version 11.0.10
