@@ -19,7 +19,9 @@ jobs:
       - name: Install Android Workload
         run: dotnet workload install android
       - name: Build APK 32-bit
-        run: dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net7.0-android -p:AndroidSupportedAbis=armeabi-v7a -o ./output
+        run: |
+          find . -iname "nuget.config" -delete
+          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net7.0-android -p:AndroidSupportedAbis=armeabi-v7a -o ./output
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
