@@ -19,8 +19,8 @@ jobs:
       - name: Build APK 32-bit
         run: |
           find . -iname "nuget.config" -delete
-          find . \( -name "*.csproj" -o -name "*.props" \) -exec sed -i 's/net6\.0-android[0-9.]*/net8.0-android34.0/g; s/net7\.0-android[0-9.]*/net8.0-android34.0/g; s/net8\.0-android21\.0/net8.0-android34.0/g; s/>21\.0</>34.0</g' {} +
-          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android34.0 -r android-arm -p:AndroidSupportedAbis=armeabi-v7a -o ./output
+          sed -i 's/net6\.0-android[0-9.]*/net8.0-android/g; s/net7\.0-android[0-9.]*/net8.0-android/g; s/<\/PropertyGroup>/<SupportedOSPlatformVersion>34.0<\/SupportedOSPlatformVersion><\/PropertyGroup>/' UI/WPR.UI.Android/WPR.UI.Android.csproj
+          dotnet publish UI/WPR.UI.Android/WPR.UI.Android.csproj -c Release -f net8.0-android -r android-arm -p:AndroidSupportedAbis=armeabi-v7a -o ./output
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
